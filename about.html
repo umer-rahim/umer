@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Your Brand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #171717;
+            background: #fff;
+            line-height: 1.6
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .navbar {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .nav-links a:hover {
+            color: #888
+        }
+
+        .hero {
+            min-height: 360px;
+            padding: 75px 8%;
+            background: #f5f3ef;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 15px
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 18px
+        }
+
+        .hero>p {
+            max-width: 620px;
+            color: #666;
+            font-size: 15px
+        }
+
+        .about-section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .about-copy h2,
+        .collection-heading h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            letter-spacing: -1px
+        }
+
+        .about-copy p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 13px
+        }
+
+        .more-text {
+            display: none
+        }
+
+        .read-more-btn,
+        .fade-btn {
+            border: 1px solid #111;
+            background: #111;
+            color: white;
+            padding: 12px 20px;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .read-more-btn:hover,
+        .fade-btn:hover {
+            background: white;
+            color: #111
+        }
+
+        .about-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block
+        }
+
+        .collection {
+            padding: 70px 6%;
+            background: #fafafa
+        }
+
+        .collection-heading {
+            text-align: center;
+            margin-bottom: 35px
+        }
+
+        .collection-heading p {
+            color: #777;
+            font-size: 14px
+        }
+
+        .products {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px
+        }
+
+        .product-card {
+            background: #fff;
+            display: none
+        }
+
+        .product-image-wrap {
+            overflow: hidden;
+            background: #eee
+        }
+
+        .product-image {
+            display: block;
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            transition: opacity .25s ease, transform .4s ease
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.025)
+        }
+
+        .product-info {
+            padding: 16px 3px
+        }
+
+        .product-info h3 {
+            font-size: 15px;
+            margin-bottom: 4px
+        }
+
+        .product-info p {
+            color: #888;
+            font-size: 12px
+        }
+
+        .product-info strong {
+            display: block;
+            margin-top: 7px;
+            font-size: 14px
+        }
+
+        .fade-controls {
+            text-align: center;
+            margin-top: 35px
+        }
+
+        .fade-btn {
+            margin: 5px
+        }
+
+        .footer {
+            background: #111;
+            color: white;
+            padding: 45px 6% 22px
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 30px
+        }
+
+        .footer h2 {
+            font-size: 23px;
+            letter-spacing: 2px;
+            margin-bottom: 10px
+        }
+
+        .footer p,
+        .footer a {
+            color: #aaa;
+            font-size: 13px
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .footer a:hover {
+            color: white
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 18px;
+            text-align: center;
+            color: #888;
+            font-size: 11px
+        }
+
+        @media(max-width:750px) {
+            .navbar {
+                padding: 0 18px
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: 11px
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 55px 20px
+            }
+
+            .about-image {
+                height: 300px
+            }
+
+            .products {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px 12px
+            }
+
+            .product-image {
+                height: 300px
+            }
+        }
+
+        @media(max-width:480px) {
+            .logo {
+                font-size: 20px
+            }
+
+            .nav-links {
+                gap: 10px
+            }
+
+            .nav-links a {
+                font-size: 10px
+            }
+
+            .hero {
+                padding: 60px 20px
+            }
+
+            .products {
+                grid-template-columns: 1fr
+            }
+
+            .product-image {
+                height: 390px
+            }
+
+            .footer-inner {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="logo" href="home.html">YOUR BRAND</a>
+        <nav class="nav-links"><a href="home.html">HOME</a><a href="#about">ABOUT</a><a
+                href="#collection">COLLECTION</a></nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="eyebrow">Our story</span>
+            <h1>Style made simple.</h1>
+            <p>We believe great everyday clothing should feel comfortable, look timeless, and make getting dressed
+                easier.</p>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="about-copy">
+                <span class="eyebrow">Who we are</span>
+                <h2>Clothing for your everyday life.</h2>
+                <p>Welcome to YOUR BRAND. We bring together simple designs, versatile pieces, and an easy shopping
+                    experience.</p>
+                <div class="more-text">
+                    <p>Our collection is designed to make it easy to find clothing for different moments, from relaxed
+                        days to occasions when you want a smarter look.</p>
+                    <p>Explore the collection below and discover pieces that fit your own style.</p>
+                </div>
+                <button class="read-more-btn" type="button">Read More</button>
+            </div>
+            <img class="about-image" src="shirt 1.webp" alt="Clothing collection">
+        </section>
+
+        <section class="collection" id="collection">
+            <div class="collection-heading">
+                <span class="eyebrow">Explore our style</span>
+                <h2>Featured Collection</h2>
+                <p>Move your mouse over a product image to see another view.</p>
+            </div>
+            <div class="products">
+                <article class="product-card">
+                    <div class="product-image-wrap"><img class="product-image" src="shirt 1.webp"
+                            data-hover-src="shirt 2.webp" alt="Classic shirt"></div>
+                    <div class="product-info">
+                        <h3>Classic Shirt</h3>
+                        <p>Everyday collection</p><strong>Rs. 2,500</strong>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image-wrap"><img class="product-image" src="t-shirt 1.webp"
+                            data-hover-src="t-shirt 2.webp" alt="Essential T-shirt"></div>
+                    <div class="product-info">
+                        <h3>Essential T-Shirt</h3>
+                        <p>Casual collection</p><strong>Rs. 1,500</strong>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <div class="product-image-wrap"><img class="product-image" src="trouser 1.webp"
+                            data-hover-src="trouser 2.webp" alt="Modern trousers"></div>
+                    <div class="product-info">
+                        <h3>Modern Trousers</h3>
+                        <p>Everyday collection</p><strong>Rs. 2,000</strong>
+                    </div>
+                </article>
+            </div>
+            <div class="fade-controls">
+                <button class="fade-btn" id="hideProducts" type="button">Hide Products</button>
+                <button class="fade-btn" id="showProducts" type="button">Show Products</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <h2>YOUR BRAND</h2>
+                <p>Simple style. Everyday comfort.</p>
+            </div>
+            <div class="footer-links"><a href="home.html">Home</a><a href="#about">About Us</a><a
+                    href="#collection">Collection</a><a href="mailto:support@example.com">Contact</a></div>
+        </div>
+        <div class="copyright">© 2026 YOUR BRAND. All rights reserved.</div>
+    </footer>
+
+    <!-- jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- jQuery functions -->
+    <script>
+        $(document).ready(function () {
+
+            // Read More / Read Less: slideToggle hides and shows extra text.
+            $(".read-more-btn").click(function () {
+                $(".more-text").stop(true, true).slideToggle(350);
+                $(this).text($(this).text() === "Read More" ? "Read Less" : "Read More");
+            });
+
+            // Change each product image on mouse enter, restore it on mouse leave.
+            $(".product-image").each(function () {
+                $(this).data("original-image", $(this).attr("src"));
+            });
+
+            $(".product-image").hover(
+                function () {
+                    const hoverImage = $(this).attr("data-hover-src");
+                    if (hoverImage) {
+                        $(this).stop(true, true).fadeTo(150, 0, function () {
+                            $(this).attr("src", hoverImage).fadeTo(250, 1);
+                        });
+                    }
+                },
+                function () {
+                    const originalImage = $(this).data("original-image");
+                    if (originalImage) {
+                        $(this).stop(true, true).fadeTo(150, 0, function () {
+                            $(this).attr("src", originalImage).fadeTo(250, 1);
+                        });
+                    }
+                }
+            );
+
+            // Fade product cards in one after another when the page loads.
+            $(".product-card").each(function (index) {
+                $(this).delay(index * 180).fadeIn(500);
+            });
+
+            // Fade Out and Fade In buttons.
+            $("#hideProducts").click(function () {
+                $(".product-card:visible").stop(true, true).fadeOut(400);
+            });
+
+            $("#showProducts").click(function () {
+                $(".product-card:hidden").stop(true, true).fadeIn(400);
+            });
+        });
+    </script>
+</body>
+
+</html>

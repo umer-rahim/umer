@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Store | Premium Clothing</title>
+    <link rel="stylesheet" href="nav.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">O.</a>
+
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#tshirt">T-Shirt</a>
+            <a href="#shirt">Shirt</a>
+            <a href="#trousers">Pant</a>
+        </nav>
+
+        <div class="nav-right">
+            <a href="signin.html">Checkout</a>
+            <a href="#cart" class="cart-link">
+                Cart (<span id="cartCount">0</span>)
+            </a>
+        </div>
+
+        <button class="menu-icon" id="menuToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-image">
+            <img src="trouser 1.webp" alt="Featured clothing">
+        </div>
+
+        <div class="hero-content">
+            <p class="eyebrow">NEW COLLECTION 2026</p>
+            <h1>Categories in Focus</h1>
+            <p class="hero-description">
+                Discover timeless styles and everyday essentials.
+            </p>
+
+            <div class="category-links">
+                <a href="#tshirt">T-Shirts</a>
+                <a href="#trousers">Trousers</a>
+                <a href="#shirt">Shirts</a>
+            </div>
+
+            <div class="hero-products">
+                <div class="small-card">
+                    <img src="shirt 1.webp" alt="Shirt">
+                    <p>Casual Shirt</p>
+                    <span>REGULAR FIT | MEN</span>
+                    <strong>PKR 4,990</strong>
+                </div>
+
+                <div class="small-card">
+                    <img src="trouser 3.webp" alt="Trouser">
+                    <p>Classic Trouser</p>
+                    <span>RELAXED FIT | MEN</span>
+                    <strong>PKR 5,990</strong>
+                </div>
+
+                <div class="small-card">
+                    <img src="t-shirt 3.webp" alt="T-Shirt">
+                    <p>Graphic T-Shirt</p>
+                    <span>REGULAR FIT | MEN</span>
+                    <strong>PKR 3,990</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- T-SHIRTS -->
+    <section class="product-section" id="tshirt">
+        <div class="section-heading">
+            <p class="eyebrow">EVERYDAY ESSENTIALS</p>
+            <h2>T-Shirts</h2>
+            <p>Fresh styles for your everyday rotation.</p>
+        </div>
+
+        <div class="products">
+
+            <div class="container">
+                <img src="t-shirt 1.webp" alt="Basic Cotton T-Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('tshirt1')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Basic Cotton T-Shirt</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 2,990</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="t-shirt 2.webp" alt="Printed T-Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('tshirt2')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Printed T-Shirt</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 3,490</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="t-shirt 3.webp" alt="Graphic T-Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('tshirt3')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Graphic T-Shirt</h3>
+                    <p>Relaxed Fit | Men</p>
+                    <strong>PKR 3,990</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SHIRTS -->
+    <section class="product-section" id="shirt">
+        <div class="section-heading">
+            <p class="eyebrow">CLASSIC COLLECTION</p>
+            <h2>Shirts</h2>
+            <p>Classic shirts with a modern look.</p>
+        </div>
+
+        <div class="products">
+
+            <div class="container">
+                <img src="shirt 1.webp" alt="Casual Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('shirt1')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Casual Shirt</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 4,990</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="shirt 2.webp" alt="Denim Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('shirt2')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Denim Shirt</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 5,490</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="shirt 3.webp" alt="Oxford Shirt" class="image">
+                <button class="add-btn" onclick="addToCart('shirt3')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Oxford Shirt</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 5,990</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TROUSERS -->
+    <section class="product-section" id="trousers">
+        <div class="section-heading">
+            <p class="eyebrow">MODERN FIT</p>
+            <h2>Trousers</h2>
+            <p>Everyday trousers made for your style.</p>
+        </div>
+
+        <div class="products">
+
+            <div class="container">
+                <img src="trouser 1.webp" alt="Straight Fit Pants" class="image">
+                <button class="add-btn" onclick="addToCart('trouser1')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Straight Fit Pants</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 4,990</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="trouser 2.webp" alt="Relaxed Trousers" class="image">
+                <button class="add-btn" onclick="addToCart('trouser2')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Relaxed Trousers</h3>
+                    <p>Relaxed Fit | Men</p>
+                    <strong>PKR 5,490</strong>
+                </div>
+            </div>
+
+            <div class="container">
+                <img src="trouser 3.webp" alt="Classic Trousers" class="image">
+                <button class="add-btn" onclick="addToCart('trouser3')">
+                    ADD TO CART
+                </button>
+                <div class="product-info">
+                    <h3>Classic Trousers</h3>
+                    <p>Regular Fit | Men</p>
+                    <strong>PKR 5,990</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section id="cart">
+        <div class="cart-heading">
+            <div>
+                <p class="eyebrow">YOUR SELECTION</p>
+                <h2>Shopping Cart</h2>
+            </div>
+            <button class="clear-btn" onclick="clearCart()">
+                Clear Cart
+            </button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-bottom">
+            <h3>Total: <span id="cartTotal">PKR 0</span></h3>
+            <a href="signin.html" class="checkout-btn">
+                PROCEED TO CHECKOUT
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>O.</h2>
+                <p>
+                    Discover premium everyday clothing.
+                    Simple designs, modern styles and quality essentials.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>SHOP</h3>
+                <a href="#tshirt">T-Shirts</a>
+                <a href="#shirt">Shirts</a>
+                <a href="#trousers">Trousers</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <a href="signin.html">Checkout</a>
+                <a href="#cart">Shopping Cart</a>
+                <a href="#home">Back to Top</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Online Store. All rights reserved.</p>
+            <p>Designed for modern everyday style.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

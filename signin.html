@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Online Store</title>
+    <link rel="stylesheet" href="nav.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="home.html" class="logo">O.</a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="home.html#tshirt">T-Shirts</a>
+            <a href="home.html#shirt">Shirts</a>
+            <a href="home.html#trousers">Trousers</a>
+        </nav>
+
+        <div class="nav-right">
+            <a href="home.html#cart">Back to Cart</a>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+
+        <div class="checkout-heading">
+            <p class="eyebrow">ALMOST YOURS</p>
+            <h1>Complete Your Order</h1>
+            <p>Enter your delivery details below.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <!-- CUSTOMER FORM -->
+            <section class="checkout-form">
+                <h2>Customer Information</h2>
+
+                <form id="checkoutForm">
+
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name"
+                           required maxlength="100">
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email"
+                           required maxlength="254">
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="03XXXXXXXXX"
+                           required maxlength="20">
+
+                    <label for="city">City</label>
+                    <input type="text" id="city"
+                           placeholder="Enter your city"
+                           required maxlength="100">
+
+                    <label for="address">Complete Delivery Address</label>
+                    <textarea id="address"
+                              placeholder="House number, street, area..."
+                              required maxlength="500"></textarea>
+
+                    <button type="submit" id="placeOrderBtn">
+                        PLACE ORDER
+                    </button>
+
+                    <p id="checkoutMessage" role="status"></p>
+
+                </form>
+            </section>
+
+            <!-- ORDER SUMMARY -->
+            <section class="order-summary">
+                <h2>Your Order</h2>
+
+                <div id="checkoutItems"></div>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong id="checkoutTotal">PKR 0</strong>
+                </div>
+
+                <a href="home.html" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2026 Online Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
